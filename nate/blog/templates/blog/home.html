@@ -1,0 +1,26 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+{% for post in posts %}
+<article class="article mb-4">
+
+  <div class="article-meta mb-2">
+    <a class="me-2 fw-bold text-decoration-none" href="#">
+      {{ post.author }}
+    </a>
+    <small class="text-muted">
+      {{ post.date_posted|date:"F d, Y" }}
+    </small>
+  </div>
+
+  <h2 class="article-title">
+      {{ post.title }}
+  </h2>
+
+  <p class="article-content">
+    {{ post.content|truncatewords:30 }}
+  </p>
+
+</article>
+{% endfor %}
+{% endblock %}
